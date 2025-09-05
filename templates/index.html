@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Colour Pallet Extractor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<h1>WELCOME TO COLOR PALLET EXTRACTOR</h1>
+<form action="{{url_for('home')}}" method="post" enctype="multipart/form-data">
+    <input type="file" name="usr_image" accept="image/*" required="required">
+    <input type="number" name="num" min="3" max="10" value="3" >
+    <input type="submit" id="Submit">
+</form>
+<br>
+{%if top_hex%}
+{% for hex in top_hex%}
+ <div class="color-box" style="background-color: {{ hex }}"></div>
+<div class="hex-label">{{ hex }}</div>
+
+{%endfor%}
+{%endif%}
+</body>
+</html>
